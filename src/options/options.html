@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser LLM 设置</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Segoe UI", "PingFang SC", sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      .card {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: 20px;
+      }
+
+      p.helper {
+        margin: 0 0 20px;
+        color: #475569;
+        font-size: 13px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      input {
+        width: 100%;
+        height: 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0 10px;
+        box-sizing: border-box;
+        font-size: 13px;
+      }
+
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        height: 34px;
+        padding: 0 14px;
+        border: 1px solid #0f172a;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #fff;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: #fff;
+        color: #0f172a;
+      }
+
+      .status {
+        margin-top: 14px;
+        min-height: 18px;
+        font-size: 12px;
+        color: #334155;
+      }
+
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="card">
+      <h1>Browser LLM 设置</h1>
+      <p class="helper">
+        优先支持本地 OpenAI-compatible 接口（如 vLLM、LM Studio、Ollama OpenAI 模式、OpenWebUI API）。
+      </p>
+
+      <div class="grid">
+        <div class="full">
+          <label for="baseUrl">Base URL</label>
+          <input id="baseUrl" placeholder="http://127.0.0.1:8000/v1" />
+        </div>
+
+        <div>
+          <label for="model">Model</label>
+          <input id="model" placeholder="gpt-4o-mini" />
+        </div>
+
+        <div>
+          <label for="apiKey">API Key (可选)</label>
+          <input id="apiKey" type="password" placeholder="sk-..." />
+        </div>
+
+        <div>
+          <label for="temperature">Temperature</label>
+          <input id="temperature" type="number" min="0" max="2" step="0.1" />
+        </div>
+
+        <div>
+          <label for="maxTokens">Max Tokens</label>
+          <input id="maxTokens" type="number" min="32" max="4096" step="1" />
+        </div>
+
+        <div>
+          <label for="contextTokenBudget">Context Token Budget</label>
+          <input id="contextTokenBudget" type="number" min="500" max="12000" step="100" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn">保存设置</button>
+        <button id="testBtn" class="secondary">测试连接</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </section>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>
